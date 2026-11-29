@@ -21,10 +21,10 @@ import numpy as np
 import shutil
 
 
-# Global cache directory
-global_cache_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), "cache")
+# Global cache directory: $SCRAPUT_CACHE_DIR, or "cache" in the current working directory.
+# Created on first use by get_cachefile_name().
+global_cache_dir = os.path.abspath(os.environ.get("SCRAPUT_CACHE_DIR") or os.path.join(os.getcwd(), "cache"))
 print("Cache dir:", global_cache_dir)
-os.makedirs(global_cache_dir, exist_ok=True)
 
 # Set sockets timeout globally
 socket.setdefaulttimeout(15)
